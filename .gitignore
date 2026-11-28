@@ -1,0 +1,14 @@
+# Claude Code 的工作筆記（含私人連結），不公開
+CLAUDE.md
+
+# Python
+__pycache__/
+*.pyc
+
+# 作業系統
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Word 暫存檔
+~$*.docx

@@ -1,0 +1,952 @@
+<title>從古柯葉到 Mosapride</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+/* 版面：單欄敘事主軸，結構圖卡片左右分欄，窄螢幕堆疊成一欄 */
+:root{
+  --bg:#F5F7F6;
+  --surface:#FFFFFF;
+  --surface-2:#EDF1EF;
+  --ink:#16211E;
+  --muted:#5B6B65;
+  --line:#C3CFCA;
+  --accent:#0F6B6B;
+  --chg:#A8700B;
+  --bad:#A33A2A;
+  --good:#2E7D55;
+  --serif:"Noto Serif TC",Georgia,"Songti TC",serif;
+  --sans:"Noto Sans TC",Inter,-apple-system,"Microsoft JhengHei",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1513;--surface:#18211E;--surface-2:#202B27;--ink:#E7EEEA;
+    --muted:#95A49D;--line:#36443F;--accent:#52B5A6;--chg:#D9A23B;
+    --bad:#E08270;--good:#6FC394;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1513;--surface:#18211E;--surface-2:#202B27;--ink:#E7EEEA;
+  --muted:#95A49D;--line:#36443F;--accent:#52B5A6;--chg:#D9A23B;
+  --bad:#E08270;--good:#6FC394;color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));}
+
+/* ---- hero ---- */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem);
+  padding-bottom:3rem;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 1rem}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,6vw,3.1rem);line-height:1.2;
+  margin:0 0 1rem;text-wrap:balance;letter-spacing:.01em}
+.lede{font-size:clamp(1rem,2.4vw,1.15rem);color:var(--muted);margin:0;max-width:34em}
+.span{display:inline-block;font-family:var(--mono);font-size:.78rem;color:var(--muted);
+  margin-top:1.5rem;padding:.3rem .7rem;border:1px solid var(--line);border-radius:999px;
+  font-variant-numeric:tabular-nums}
+
+/* ---- sections ---- */
+section{padding-block:3.5rem}
+.sec-head{display:flex;gap:1rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.5rem}
+.sec-num{font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.1em}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.4rem,3.6vw,1.9rem);margin:0;
+  text-wrap:balance}
+.sec-note{color:var(--muted);margin:.35rem 0 2rem;max-width:40em}
+h3{font-family:var(--serif);font-weight:700;font-size:1.15rem;margin:2.5rem 0 .6rem}
+
+/* ---- 兩種看法 ---- */
+.lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.5rem}
+.lens{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.3rem;min-width:0}
+.lens b{display:block;font-family:var(--serif);font-size:1.05rem;margin-bottom:.4rem}
+.lens p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* ---- 藥物規格 ---- */
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin-bottom:1.6rem}
+.spec div{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:.95rem 1.1rem;min-width:0}
+.spec span{display:block;font-family:var(--mono);font-size:.67rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:.35rem}
+.spec b{display:block;font-size:.95rem;font-weight:700;color:var(--ink);line-height:1.45}
+.spec b small{display:block;font-weight:400;font-size:.8rem;color:var(--muted);margin-top:.15rem}
+
+/* ---- 故事年表 ---- */
+.chron td:first-child{font-family:var(--mono);font-size:.78rem;white-space:nowrap;color:var(--ink);
+  font-variant-numeric:tabular-nums;width:1%}
+.chron tr.era td{background:var(--surface-2);font-family:var(--serif);font-weight:700;
+  color:var(--accent);font-size:.95rem;white-space:nowrap;padding-block:.55rem}
+.chron tr.era td:first-child{font-family:var(--serif);font-size:.95rem;color:var(--accent)}
+
+/* ---- 時間軸 ---- */
+.tl{margin:0 0 1.6rem;overflow-x:auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:1.3rem 1.1rem 1rem}
+.tl svg{display:block;width:100%;min-width:700px;height:auto}
+.tl.narrow svg{min-width:460px}
+.tl figcaption{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-align:center;
+  margin-top:.5rem}
+
+/* ---- 結構卡片 ---- */
+.stage{display:grid;grid-template-columns:1fr minmax(300px,1.25fr);gap:1.5rem;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:1.5rem;margin-bottom:1.1rem}
+.stage-meta{min-width:0}
+.yr{font-family:var(--mono);font-size:.76rem;color:var(--accent);letter-spacing:.08em;
+  font-variant-numeric:tabular-nums}
+.nm{font-family:var(--serif);font-weight:700;font-size:1.25rem;margin:.2rem 0 .1rem;line-height:1.35}
+.nm small{display:block;font-family:var(--sans);font-weight:400;font-size:.82rem;color:var(--muted);
+  letter-spacing:.02em;margin-top:.15rem}
+.chg-label{display:inline-block;font-size:.75rem;font-weight:700;color:var(--chg);
+  border:1px solid var(--chg);border-radius:999px;padding:.12rem .6rem;margin:.7rem 0 .5rem}
+.stage p{margin:.35rem 0;font-size:.92rem;color:var(--muted)}
+.stage p b{color:var(--ink);font-weight:500}
+.fig{min-width:0;overflow-x:auto}
+.fig svg{display:block;width:100%;max-width:100%;height:auto;min-width:340px}
+.cap{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-align:center;margin:.4rem 0 0}
+@media (max-width:720px){.stage{grid-template-columns:1fr}}
+
+/* ---- 表格 ---- */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:620px}
+th,td{padding:.7rem .85rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--surface-2);font-weight:700;font-size:.8rem;white-space:nowrap;
+  position:sticky;top:0}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+tbody th{font-weight:500;white-space:nowrap}
+td{color:var(--muted)}
+.drug{font-family:var(--mono);font-size:.84rem;color:var(--ink)}
+.yrcell{font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:.8rem;white-space:nowrap}
+.matrix td{text-align:center}
+.matrix th:first-child,.matrix thead th:first-child{text-align:left}
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:.12rem .55rem;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.y{border-color:var(--accent);color:var(--accent)}
+.pill.w{border-color:var(--line);color:var(--muted)}
+.pill.bad{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.pill.good{border-color:var(--good);color:var(--good);background:color-mix(in srgb,var(--good) 10%,transparent)}
+.pill.n{border-color:transparent;color:var(--line)}
+
+/* ---- 作用標的卡片 ---- */
+.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-top:1.6rem}
+.tgt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.4rem;min-width:0}
+.tgt-kind{font-family:var(--mono);font-size:.67rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tgt-name{font-family:var(--serif);font-weight:700;font-size:1.3rem;margin:.3rem 0 .15rem;line-height:1.3}
+.tgt-full{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin:0 0 1.1rem;line-height:1.55}
+.tgt dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.5rem .9rem;font-size:.9rem}
+.tgt dt{color:var(--accent);font-weight:700;font-size:.78rem;white-space:nowrap;padding-top:.2rem}
+.tgt dd{margin:0;color:var(--muted)}
+.tgt dd.flag{color:var(--bad)}
+.targets .tgt:nth-child(3):last-child{grid-column:1/-1}
+.drugs{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.drugs .lbl{font-size:.76rem;color:var(--muted);margin-right:.2rem}
+.tag{font-family:var(--mono);font-size:.71rem;border:1px solid var(--line);border-radius:6px;
+  padding:.12rem .45rem;color:var(--ink)}
+.tag.warn{border-color:var(--bad);color:var(--bad)}
+.keynote{margin-top:1.8rem;padding:1.4rem 1.5rem;background:var(--surface-2);
+  border:1px solid var(--line);border-radius:14px}
+.keynote p{margin:0;font-size:1rem;line-height:1.85}
+.keynote b{color:var(--accent)}
+
+/* ---- 分支 ---- */
+.branch{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.branch div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.2rem;min-width:0}
+.branch b{font-family:var(--serif);font-size:1rem}
+.branch p{margin:.4rem 0 0;font-size:.9rem;color:var(--muted)}
+
+/* ---- footer ---- */
+footer{border-top:1px solid var(--line);padding-block:2.5rem 3.5rem;color:var(--muted);font-size:.85rem}
+footer ul{margin:.5rem 0 0;padding-left:1.1rem}
+footer li{margin:.3rem 0}
+.disclaim{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+  padding:1.1rem 1.2rem;margin-bottom:1.8rem;font-size:.88rem;color:var(--muted)}
+.disclaim b{color:var(--ink)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Pharmacology / 1860 – 1998</p>
+    <h1>從古柯葉到 Mosapride</h1>
+    <p class="lede">一顆治療胃脹的藥，化學源頭在安地斯山脈的古柯葉。中間經過四次改造，每一次都在修掉上一代留下的問題。</p>
+    <p class="span">約 140 年 · 6 個世代 · 2 條分支</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section>
+  <div class="sec-head"><span class="sec-num">01</span><h2>故事年表</h2></div>
+  <p class="sec-note">從古柯葉被咀嚼，到 mosapride 上市。前面八千年沒有化學，後面一百四十年全是化學。</p>
+  <div class="scroll">
+    <table class="chron">
+      <tbody>
+        <tr class="era"><td>古柯葉</td><td>安地斯山脈的作物</td></tr>
+        <tr><td>約 8,000 年前</td><td>安地斯原住民咀嚼古柯葉，與石灰同嚼幫助生物鹼釋出，用來抗疲勞、飢餓與高山缺氧</td></tr>
+        <tr><td>印加時期</td><td>視為神聖植物，用於祭祀與占卜，早期多限貴族與祭司</td></tr>
+        <tr><td>1530 年代</td><td>西班牙征服印加。教會起初想禁，殖民者後來改為課稅，並供應波托西銀礦的礦工</td></tr>
+        <tr><td>16 世紀後期</td><td>Monardes 把古柯介紹到歐洲，但葉子海運後變質，之後近三百年沒有流行</td></tr>
+
+        <tr class="era"><td>古柯鹼</td><td>分離出來之後</td></tr>
+        <tr><td>1855</td><td>Gaedcke 從古柯葉萃取出不純的生物鹼</td></tr>
+        <tr><td>約 1860</td><td>Niemann 分離出純古柯鹼，在博士論文中描述它讓舌頭麻木</td></tr>
+        <tr><td>1862–1863</td><td>Merck 開始生產；Mariani 推出含古柯的葡萄酒，在歐美大受歡迎</td></tr>
+        <tr><td>1884</td><td>Koller 用古柯鹼做眼科局部麻醉成功；佛洛伊德發表《論古柯》</td></tr>
+        <tr><td>1886</td><td>可口可樂問世，初期配方含古柯葉萃取物</td></tr>
+        <tr><td>約 1887</td><td>Filehne 發現麻醉活性與分子中的苯甲酸酯有關，給了化學家一個方向</td></tr>
+        <tr><td>1914</td><td>美國通過 Harrison 麻醉品法，開始管制古柯鹼</td></tr>
+
+        <tr class="era"><td>合成替代品</td><td>甩開成癮與毒性</td></tr>
+        <tr><td>1890–1903</td><td>Benzocaine（不溶於水，只能外用）、Stovaine（第一個實用的合成局麻藥）陸續問世</td></tr>
+        <tr><td>1905</td><td>Einhorn 合成 Procaine（Novocain），可注射且不成癮；Braun 發表臨床經驗，並提出加入腎上腺素延長作用</td></tr>
+        <tr><td>1943</td><td>Löfgren 與 Lundqvist 合成醯胺類的 Lidocaine，1948 上市後逐漸取代 procaine</td></tr>
+
+        <tr class="era"><td>苯甲醯胺</td><td>從心臟走到腸胃</td></tr>
+        <tr><td>1950 年代</td><td>Procainamide 用於抗心律不整。把酯鍵換成醯胺鍵，成為整個家族的起點</td></tr>
+        <tr><td>約 1964</td><td>Metoclopramide 上市，止吐並促進胃排空，但有錐體外症狀</td></tr>
+        <tr><td>1960 年代後期</td><td>Sulpiride 問世，家族分成中樞（抗精神病）與腸胃（促動劑）兩支</td></tr>
+        <tr><td>1980 年代後期</td><td>確認促蠕動主要來自活化 5-HT₄ 受體，不是 D₂ 拮抗</td></tr>
+        <tr><td>1980 年代</td><td>Cisapride 上市，促動效果強且沒有中樞副作用（2000 年，因 QT 延長與致命心律不整，在美國等地撤市）</td></tr>
+        <tr><td>1998</td><td>Mosapride 在日本上市</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">02</span><h2>結構的演化</h2></div>
+  <p class="sec-note">六個世代，橫軸依實際年代排列。下面每一張卡用橘色標出這一代相對上一代改掉的地方；六角形代表苯環，右側的鏈是接出去的側鏈。</p>
+
+  <figure class="tl">
+    <svg viewBox="0 0 940 248" role="img" aria-label="時間軸：1860 年古柯鹼、1905 年 Procaine、1950 年代 Procainamide、1964 年 Metoclopramide、1980 年代 Cisapride、1998 年 Mosapride">
+      <!-- 年代軸 -->
+      <line x1="60" y1="170" x2="860" y2="170" stroke="var(--line)" stroke-width="1.6"/>
+      <g stroke="var(--line)" stroke-width="1.2">
+        <line x1="60" y1="170" x2="60" y2="177"/>
+        <line x1="174.29" y1="170" x2="174.29" y2="177"/>
+        <line x1="288.57" y1="170" x2="288.57" y2="177"/>
+        <line x1="402.86" y1="170" x2="402.86" y2="177"/>
+        <line x1="517.14" y1="170" x2="517.14" y2="177"/>
+        <line x1="631.43" y1="170" x2="631.43" y2="177"/>
+        <line x1="745.71" y1="170" x2="745.71" y2="177"/>
+        <line x1="860" y1="170" x2="860" y2="177"/>
+      </g>
+      <g font-family="var(--mono)" font-size="11" fill="var(--muted)" text-anchor="middle">
+        <text x="60" y="192">1860</text>
+        <text x="174.29" y="192">1880</text>
+        <text x="288.57" y="192">1900</text>
+        <text x="402.86" y="192">1920</text>
+        <text x="517.14" y="192">1940</text>
+        <text x="631.43" y="192">1960</text>
+        <text x="745.71" y="192">1980</text>
+        <text x="860" y="192">2000</text>
+      </g>
+
+      <!-- 兩個年代 -->
+      <g>
+        <rect x="60" y="206" width="514.29" height="26" rx="7" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <text x="317.14" y="223" text-anchor="middle" font-size="11.5" fill="var(--muted)">離子通道的年代 · 局部麻醉與抗心律不整</text>
+        <rect x="574.29" y="206" width="285.71" height="26" rx="7" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text x="717.14" y="223" text-anchor="middle" font-size="11.5" fill="var(--accent)">苯甲醯胺類 · 止吐與腸胃促動</text>
+      </g>
+
+      <!-- 古柯鹼 -->
+      <g>
+        <line x1="60" y1="170" x2="60" y2="62" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="60" cy="170" r="5" fill="var(--accent)"/>
+        <text x="60" y="26" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--accent)">約 1860</text>
+        <text x="60" y="43" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">古柯鹼</text>
+        <text x="60" y="58" text-anchor="middle" font-size="10.5" fill="var(--muted)">分離自古柯葉</text>
+      </g>
+      <!-- Procaine -->
+      <g>
+        <line x1="317.14" y1="170" x2="317.14" y2="110" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="317.14" cy="170" r="5" fill="var(--accent)"/>
+        <text x="317.14" y="74" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--accent)">1905</text>
+        <text x="317.14" y="91" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Procaine</text>
+        <text x="317.14" y="106" text-anchor="middle" font-size="10.5" fill="var(--muted)">第一個合成局麻藥</text>
+      </g>
+      <!-- Procainamide -->
+      <g>
+        <line x1="574.29" y1="170" x2="574.29" y2="154" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="574.29" cy="170" r="5" fill="var(--chg)"/>
+        <text x="574.29" y="118" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--accent)">1950 年代</text>
+        <text x="574.29" y="135" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Procainamide</text>
+        <text x="574.29" y="150" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--chg)">酯鍵 → 醯胺鍵</text>
+      </g>
+      <!-- Metoclopramide -->
+      <g>
+        <line x1="654.29" y1="170" x2="654.29" y2="62" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="654.29" cy="170" r="5" fill="var(--accent)"/>
+        <text x="654.29" y="26" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--accent)">約 1964</text>
+        <text x="654.29" y="43" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Metoclopramide</text>
+        <text x="654.29" y="58" text-anchor="middle" font-size="10.5" fill="var(--muted)">苯環加上甲氧基與氯</text>
+      </g>
+      <!-- Cisapride -->
+      <g>
+        <line x1="745.71" y1="170" x2="745.71" y2="110" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="745.71" cy="170" r="5" fill="var(--bad)"/>
+        <text x="745.71" y="74" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--accent)">1980 年代</text>
+        <text x="745.71" y="91" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Cisapride</text>
+        <text x="745.71" y="106" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--bad)">2000 年因心律不整撤市</text>
+      </g>
+      <!-- Mosapride -->
+      <g>
+        <line x1="848.57" y1="170" x2="848.57" y2="154" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="848.57" cy="170" r="10" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+        <circle cx="848.57" cy="170" r="5.5" fill="var(--accent)"/>
+        <text x="848.57" y="118" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--accent)">1998</text>
+        <text x="848.57" y="135" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">Mosapride</text>
+        <text x="848.57" y="150" text-anchor="middle" font-size="10.5" fill="var(--muted)">選擇性 5-HT₄</text>
+      </g>
+    </svg>
+    <figcaption>橫軸為實際年代，刻度每 20 年。最長的一段空白是 1905 到 1950 年代</figcaption>
+  </figure>
+
+  <div id="stages"></div>
+
+  <h3>問題鏈：每一代解決了什麼、留下什麼</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>世代</th><th>年代</th><th>解決了什麼</th><th>留下的問題</th></tr></thead>
+      <tbody>
+        <tr><th class="drug">Cocaine</th><td class="yrcell">約 1860</td>
+          <td>第一個能做局部麻醉的物質</td><td>成癮、毒性、溶液不穩定</td></tr>
+        <tr><th class="drug">Procaine</th><td class="yrcell">1905</td>
+          <td>可注射、低毒、不成癮</td><td>作用時間短，PABA 代謝物易過敏</td></tr>
+        <tr><th class="drug">Procainamide</th><td class="yrcell">1950 年代</td>
+          <td>醯胺鍵穩定，不易水解</td><td>轉向心臟用藥；長期使用有紅斑性狼瘡樣反應</td></tr>
+        <tr><th class="drug">Metoclopramide</th><td class="yrcell">約 1964</td>
+          <td>止吐、促進胃排空</td><td>過血腦障壁，錐體外症狀與泌乳素升高</td></tr>
+        <tr><th class="drug">Cisapride</th><td class="yrcell">1980 年代</td>
+          <td>去掉 D₂ 作用，沒有中樞副作用</td><td>阻斷 hERG，QT 延長與致命心律不整，2000 年撤市</td></tr>
+        <tr><th class="drug">Mosapride</th><td class="yrcell">1998</td>
+          <td>保留 5-HT₄ 促效，大幅降低 hERG 親和力</td><td>作用偏上消化道；歐美未核准</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">03</span><h2>Metoclopramide 之後的兩條分支</h2></div>
+  <p class="sec-note">同一個苯甲醯胺骨架，往中樞走就成了抗精神病藥，往腸胃走就成了促動劑。差別在於要留下 D₂ 作用，還是要丟掉它。而能不能丟掉，取決於這兩個受體長在身體的哪裡。</p>
+
+  <figure class="tl narrow">
+    <svg viewBox="0 0 620 752" role="img" aria-label="上為身體定位圖，畫出腦、小腦、腦幹與延腦 CTZ，以及食道、胃、十二指腸與小腸，標出 D₂ 與 5-HT₄ 的分布；下為腸壁組織切面，由漿膜到黏膜六層，兩種受體同在腸肌神經叢的神經元上">
+
+      <defs>
+        <marker id="gut-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="var(--accent)"/>
+        </marker>
+        <pattern id="pat-circ" width="24" height="16" patternUnits="userSpaceOnUse">
+          <ellipse cx="6" cy="5" rx="5" ry="3.4" fill="none" stroke="var(--line)" stroke-width="0.85"/>
+          <ellipse cx="18" cy="13" rx="5" ry="3.4" fill="none" stroke="var(--line)" stroke-width="0.85"/>
+        </pattern>
+        <pattern id="pat-sub" width="26" height="14" patternUnits="userSpaceOnUse">
+          <path d="M-2,10 Q6,2 13,10 Q20,18 28,10" fill="none" stroke="var(--line)" stroke-width="0.7"/>
+        </pattern>
+        <radialGradient id="g-brain" cx="34%" cy="26%" r="82%">
+          <stop offset="0%" stop-color="var(--surface)"/>
+          <stop offset="55%" stop-color="var(--bad)" stop-opacity="0.1"/>
+          <stop offset="100%" stop-color="var(--bad)" stop-opacity="0.26"/>
+        </radialGradient>
+        <radialGradient id="g-organ" cx="30%" cy="22%" r="84%">
+          <stop offset="0%" stop-color="var(--surface)"/>
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.34"/>
+        </radialGradient>
+        <linearGradient id="g-tube" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--surface)"/>
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.22"/>
+        </linearGradient>
+        <clipPath id="clip-cerebrum">
+          <path d="M74,86 C70,71 80,59 94,54 C107,48 125,49 135,57 C146,63 150,75 147,86
+                   C145,94 136,100 126,101 C112,103 90,102 82,96 C78,94 75,90 74,86 Z"/>
+        </clipPath>
+        <clipPath id="clip-cerebellum">
+          <path d="M124,101 C136,98 148,104 148,112 C147,122 136,127 127,124 C118,121 116,106 124,101 Z"/>
+        </clipPath>
+        <clipPath id="clip-stomach">
+          <path d="M106,208 C90,210 78,220 76,234 C74,248 84,262 102,264
+                   C116,266 128,260 132,250 L124,246 C120,254 112,257 102,255
+                   C88,252 84,240 86,230 C88,219 96,214 106,216 Z"/>
+        </clipPath>
+        <linearGradient id="g-body" x1="0" y1="0" x2="1" y2="0.3">
+          <stop offset="0%" stop-color="var(--surface-2)" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="var(--surface-2)" stop-opacity="0.3"/>
+        </linearGradient>
+      </defs>
+
+      <!-- ===================== 上：身體定位 ===================== -->
+      <text x="0" y="16" font-family="var(--mono)" font-size="10" letter-spacing="1.6" fill="var(--accent)">ANATOMY</text>
+      <text x="0" y="36" font-size="14.5" font-weight="700" fill="var(--ink)">這些受體長在身體的哪裡</text>
+
+      <!-- 圖例 -->
+      <g font-size="11" fill="var(--muted)">
+        <circle cx="336" cy="18" r="5" fill="var(--muted)"/><text x="348" y="22">D₂</text>
+        <path d="M382,12 L388,18 L382,24 L376,18 Z" fill="var(--muted)"/><text x="394" y="22">5-HT₄</text>
+        <path d="M446,12 L452,18 L446,24 L440,18 Z" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+        <text x="458" y="22">空心＝有受體但藥物到不了</text>
+        <text x="330" y="40">綠色＝想要的作用部位　　紅色＝副作用的來源</text>
+      </g>
+
+      <!-- 身體剪影 -->
+      <path d="M108,44 C86,44 68,64 68,94 C68,116 80,136 94,142 L94,160
+               C74,165 52,176 46,192 L42,354 C62,370 156,370 176,354 L172,192
+               C166,176 144,165 124,160 L124,142 C138,136 150,116 150,94
+               C150,64 130,44 108,44 Z"
+            fill="url(#g-body)" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M94,159 C102,167 116,167 124,159" fill="none" stroke="var(--line)" stroke-width="1" stroke-opacity="0.55"/>
+      <path d="M60,196 C70,186 84,180 96,178" fill="none" stroke="var(--line)" stroke-width="0.9" stroke-opacity="0.4"/>
+      <path d="M158,196 C148,186 134,180 122,178" fill="none" stroke="var(--line)" stroke-width="0.9" stroke-opacity="0.4"/>
+
+      <!-- 大腦 -->
+      <path d="M74,86 C70,71 80,59 94,54 C107,48 125,49 135,57 C146,63 150,75 147,86
+               C145,94 136,100 126,101 C112,103 90,102 82,96 C78,94 75,90 74,86 Z"
+            fill="url(#g-brain)" stroke="var(--line)" stroke-width="1.4" stroke-linejoin="round"/>
+      <g clip-path="url(#clip-cerebrum)" fill="none" stroke="var(--muted)" stroke-width="1.7" stroke-linecap="round" stroke-opacity="0.8">
+        <path d="M79,80 C86,70 98,67 107,72"/>
+        <path d="M84,93 C92,84 106,82 116,89"/>
+        <path d="M100,58 C110,54 122,57 128,64"/>
+        <path d="M121,92 C128,86 137,88 144,92"/>
+        <path d="M113,68 C119,75 119,84 114,91"/>
+        <path d="M132,68 C139,73 143,80 143,86"/>
+        <path d="M90,70 C95,64 102,61 108,61"/>
+        <path d="M98,78 C104,73 112,73 118,78"/>
+      </g>
+      <path d="M87,65 C93,59 101,56 109,56" fill="none" stroke="var(--surface)" stroke-width="1.8"
+            stroke-linecap="round" stroke-opacity="0.45"/>
+
+      <!-- 小腦 -->
+      <path d="M124,101 C136,98 148,104 148,112 C147,122 136,127 127,124 C118,121 116,106 124,101 Z"
+            fill="url(#g-brain)" stroke="var(--line)" stroke-width="1.2" stroke-linejoin="round"/>
+      <g clip-path="url(#clip-cerebellum)" fill="none" stroke="var(--muted)" stroke-width="0.9" stroke-opacity="0.8">
+        <path d="M124,105 C131,103 140,106 146,110"/>
+        <path d="M123,110 C130,108 139,110 147,114"/>
+        <path d="M123,115 C130,113 139,115 147,118"/>
+        <path d="M125,120 C132,118 139,120 145,123"/>
+      </g>
+
+      <!-- 腦幹（中腦—橋腦—延腦） -->
+      <path d="M102,98 C99,108 99,116 101,124 C103,132 105,142 106,154 L116,154
+               C117,142 118,132 119,124 C121,116 120,108 118,97 Z"
+            fill="url(#g-brain)" stroke="var(--line)" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M104,112 C102,120 102,128 104,136" fill="none" stroke="var(--surface)"
+            stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.6"/>
+
+      <!-- 血腦障壁 -->
+      <ellipse cx="110" cy="90" rx="46" ry="42" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 4"/>
+      <path d="M155,62 H186" fill="none" stroke="var(--muted)" stroke-width="0.9" stroke-dasharray="3 3"/>
+      <text x="192" y="66" font-family="var(--mono)" font-size="10.5" fill="var(--muted)">血腦障壁</text>
+
+      <!-- 食道 -->
+      <path d="M111,162 C111,180 108,196 106,210" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M111,162 C111,180 108,196 106,210" fill="none" stroke="url(#g-tube)" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M111,162 C111,180 108,196 106,210" fill="none" stroke="var(--accent)" stroke-width="6.5"
+            stroke-opacity="0.22" stroke-dasharray="1.6 8"/>
+      <text x="124" y="190" font-size="9" fill="var(--muted)">食道</text>
+
+      <!-- 胃 -->
+      <path d="M106,208 C90,210 78,220 76,234 C74,248 84,262 102,264
+               C116,266 128,260 132,250 L124,246 C120,254 112,257 102,255
+               C88,252 84,240 86,230 C88,219 96,214 106,216 Z"
+            fill="url(#g-organ)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round"/>
+      <g clip-path="url(#clip-stomach)" fill="none" stroke="var(--accent)" stroke-width="0.9" stroke-opacity="0.45" stroke-linecap="round">
+        <path d="M88,226 C94,232 94,241 89,247"/>
+        <path d="M97,221 C103,228 103,241 98,249"/>
+        <path d="M107,220 C113,228 113,242 107,250"/>
+        <path d="M117,223 C122,230 122,241 117,248"/>
+      </g>
+      <path d="M90,219 C95,214 101,212 106,212" fill="none" stroke="var(--surface)" stroke-width="2"
+            stroke-linecap="round" stroke-opacity="0.7"/>
+      <text x="97" y="238" font-size="9" fill="var(--muted)">胃</text>
+
+      <!-- 十二指腸與小腸 -->
+      <path d="M132,250 C146,254 150,266 146,276 C142,286 132,290 124,290
+               C110,290 90,284 82,291 C72,298 78,307 92,306
+               C108,305 126,298 137,304 C147,310 142,320 128,320
+               C110,320 92,314 84,319"
+            fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M132,250 C146,254 150,266 146,276 C142,286 132,290 124,290
+               C110,290 90,284 82,291 C72,298 78,307 92,306
+               C108,305 126,298 137,304 C147,310 142,320 128,320
+               C110,320 92,314 84,319"
+            fill="none" stroke="url(#g-tube)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M132,250 C146,254 150,266 146,276 C142,286 132,290 124,290
+               C110,290 90,284 82,291 C72,298 78,307 92,306
+               C108,305 126,298 137,304 C147,310 142,320 128,320
+               C110,320 92,314 84,319"
+            fill="none" stroke="var(--accent)" stroke-width="7" stroke-opacity="0.22" stroke-dasharray="1.8 9"/>
+      <text x="100" y="340" font-size="9" fill="var(--muted)">十二指腸與小腸</text>
+
+      <!-- 受體標記 -->
+      <g>
+        <circle cx="95" cy="79" r="6.5" fill="var(--surface)" fill-opacity="0.85"/>
+        <circle cx="95" cy="79" r="5" fill="var(--bad)"/>
+        <circle cx="107" cy="90" r="6.5" fill="var(--surface)" fill-opacity="0.85"/>
+        <circle cx="107" cy="90" r="5" fill="var(--bad)"/>
+        <path d="M131,74 L137,80 L131,86 L125,80 Z" fill="var(--surface)" fill-opacity="0.85"/>
+        <path d="M131,74 L137,80 L131,86 L125,80 Z" fill="none" stroke="var(--muted)" stroke-width="1.4"/>
+        <circle cx="111" cy="144" r="10" fill="none" stroke="var(--accent)" stroke-width="1" stroke-opacity="0.5"/>
+        <circle cx="111" cy="144" r="6.5" fill="var(--accent)"/>
+        <circle cx="158" cy="296" r="6.5" fill="var(--surface)" fill-opacity="0.85"/>
+        <circle cx="158" cy="296" r="5" fill="var(--accent)"/>
+        <path d="M158,307 L165,314 L158,321 L151,314 Z" fill="var(--surface)" fill-opacity="0.85"/>
+        <path d="M158,308 L164,314 L158,320 L152,314 Z" fill="var(--accent)"/>
+      </g>
+
+      <!-- 引線 -->
+      <g fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3">
+        <path d="M152,88 H196"/>
+        <path d="M123,148 H172 V162 H196"/>
+        <path d="M168,306 H182 V248 H196"/>
+      </g>
+
+      <text x="202" y="92" font-size="13" font-weight="700" fill="var(--ink)">腦</text>
+      <text x="228" y="92" font-size="11" fill="var(--muted)">黑質紋狀體、結節漏斗</text>
+      <circle cx="207" cy="109" r="5" fill="var(--bad)"/>
+      <text x="220" y="113" font-size="11" fill="var(--bad)">D₂ — 擋到這裡就出現錐體外症狀、泌乳素升高</text>
+      <path d="M207,124 L213,130 L207,136 L201,130 Z" fill="none" stroke="var(--muted)" stroke-width="1.4"/>
+      <text x="220" y="134" font-size="11" fill="var(--muted)">5-HT₄ — 這裡也有，但這類藥幾乎過不了障壁</text>
+
+      <text x="202" y="166" font-size="13" font-weight="700" fill="var(--ink)">延腦 CTZ</text>
+      <text x="268" y="166" font-size="11" fill="var(--muted)">嘔吐中樞，位在血腦障壁之外</text>
+      <circle cx="207" cy="183" r="5" fill="var(--accent)"/>
+      <text x="220" y="187" font-size="11" fill="var(--muted)">D₂ — 擋到這裡就能止吐</text>
+
+      <text x="202" y="244" font-size="13" font-weight="700" fill="var(--ink)">胃與小腸</text>
+      <text x="268" y="244" font-size="11" fill="var(--muted)">管壁裡的腸肌神經叢</text>
+      <circle cx="207" cy="261" r="5" fill="var(--accent)"/>
+      <text x="220" y="265" font-size="11" fill="var(--muted)">D₂ — 擋到就解除對蠕動的抑制</text>
+      <path d="M207,276 L213,282 L207,288 L201,282 Z" fill="var(--accent)"/>
+      <text x="220" y="286" font-size="11" fill="var(--muted)">5-HT₄ — 促效就直接加快蠕動</text>
+
+      <!-- ===================== 放大連接 ===================== -->
+      <rect x="106" y="286" width="46" height="40" rx="6" fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <g fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 3">
+        <path d="M106,326 L120,408"/>
+        <path d="M152,326 L600,408"/>
+      </g>
+      <text x="246" y="352" text-anchor="middle" font-size="11" font-style="italic" fill="var(--accent)">管壁放大</text>
+
+      <!-- ===================== 下：腸壁組織切面 ===================== -->
+      <text x="0" y="364" font-family="var(--mono)" font-size="10" letter-spacing="1.6" fill="var(--accent)">HISTOLOGY</text>
+      <text x="0" y="384" font-size="14.5" font-weight="700" fill="var(--ink)">腸壁組織切面</text>
+      <text x="0" y="400" font-size="10.5" fill="var(--muted)">縱切，由外而內</text>
+
+      <rect x="120" y="408" width="480" height="18" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <rect x="120" y="426" width="480" height="38" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <g fill="none" stroke="var(--line)" stroke-width="0.8" stroke-linecap="round">
+        <path d="M126,434 H594"/><path d="M126,442 H594"/>
+        <path d="M126,450 H594"/><path d="M126,458 H594"/>
+      </g>
+      <rect x="120" y="464" width="480" height="92" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.8"/>
+      <rect x="120" y="556" width="480" height="48" fill="url(#pat-circ)" stroke="var(--line)" stroke-width="1.1"/>
+      <rect x="120" y="604" width="480" height="28" fill="url(#pat-sub)" stroke="var(--line)" stroke-width="1.1"/>
+      <rect x="120" y="632" width="480" height="34" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <g fill="none" stroke="var(--line)" stroke-width="0.7">
+        <path d="M140,636 V662"/><path d="M172,636 V662"/><path d="M204,636 V662"/><path d="M236,636 V662"/>
+        <path d="M268,636 V662"/><path d="M300,636 V662"/><path d="M332,636 V662"/><path d="M364,636 V662"/>
+        <path d="M396,636 V662"/><path d="M428,636 V662"/><path d="M460,636 V662"/><path d="M492,636 V662"/>
+        <path d="M524,636 V662"/><path d="M556,636 V662"/><path d="M588,636 V662"/>
+      </g>
+      <ellipse cx="206" cy="618" rx="11" ry="5" fill="var(--surface)" stroke="var(--bad)" stroke-width="1"/>
+      <ellipse cx="492" cy="618" rx="9" ry="4.5" fill="var(--surface)" stroke="var(--bad)" stroke-width="1"/>
+      <g fill="var(--surface)" stroke="var(--line)" stroke-width="1">
+        <path d="M128,666 Q140,692 152,666 Z"/><path d="M160,666 Q172,692 184,666 Z"/>
+        <path d="M192,666 Q204,692 216,666 Z"/><path d="M224,666 Q236,692 248,666 Z"/>
+        <path d="M256,666 Q268,692 280,666 Z"/><path d="M288,666 Q300,692 312,666 Z"/>
+        <path d="M320,666 Q332,692 344,666 Z"/><path d="M352,666 Q364,692 376,666 Z"/>
+        <path d="M384,666 Q396,692 408,666 Z"/><path d="M416,666 Q428,692 440,666 Z"/>
+        <path d="M448,666 Q460,692 472,666 Z"/><path d="M480,666 Q492,692 504,666 Z"/>
+        <path d="M512,666 Q524,692 536,666 Z"/><path d="M544,666 Q556,692 568,666 Z"/>
+        <path d="M576,666 Q588,692 600,666 Z"/>
+      </g>
+
+      <g text-anchor="end" font-size="11.5" fill="var(--muted)">
+        <text x="112" y="421">漿膜</text>
+        <text x="112" y="449">縱走肌層</text>
+        <text x="112" y="514" font-size="12" font-weight="700" fill="var(--accent)">腸肌神經叢</text>
+        <text x="112" y="584">環走肌層</text>
+        <text x="112" y="622">黏膜下層</text>
+        <text x="112" y="652">黏膜層</text>
+        <text x="112" y="690">腸腔</text>
+      </g>
+
+      <g fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round">
+        <path d="M120,500 C140,494 158,506 176,502"/>
+        <path d="M232,498 C258,490 282,504 306,500"/>
+        <path d="M394,502 C420,494 444,508 470,502"/>
+        <path d="M558,500 C572,494 586,504 600,500"/>
+        <path d="M200,524 C224,534 252,528 274,536"/>
+        <path d="M478,478 C500,468 524,476 540,486"/>
+      </g>
+      <ellipse cx="204" cy="500" rx="30" ry="19" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
+      <circle cx="194" cy="496" r="4.5" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1"/>
+      <circle cx="210" cy="504" r="5" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1"/>
+      <circle cx="215" cy="492" r="3.8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1"/>
+      <ellipse cx="516" cy="500" rx="26" ry="16" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
+      <circle cx="508" cy="498" r="4.5" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1"/>
+      <circle cx="522" cy="504" r="4" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1"/>
+      <text x="204" y="474" text-anchor="middle" font-size="10" fill="var(--muted)">神經節</text>
+
+      <g fill="none" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round">
+        <path d="M336,486 C326,478 318,476 310,478"/>
+        <path d="M340,480 C336,470 330,464 322,462"/>
+        <path d="M364,482 C372,474 380,472 388,474"/>
+      </g>
+      <circle cx="350" cy="498" r="18" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>
+      <circle cx="350" cy="498" r="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="0.9"/>
+
+      <g transform="rotate(-45 337 485)">
+        <path d="M329,489 L329,480 L334,480 L334,484 L340,484 L340,480 L345,480 L345,489 Z" fill="var(--accent)"/>
+      </g>
+      <circle cx="314" cy="460" r="4.5" fill="var(--accent)"/>
+      <text x="324" y="464" font-size="11" font-weight="700" fill="var(--accent)">D₂</text>
+      <g transform="rotate(45 363 485)">
+        <path d="M355,489 L355,480 L360,480 L360,484 L366,484 L366,480 L371,480 L371,489 Z" fill="var(--accent)"/>
+      </g>
+      <path d="M368,454 L374,460 L368,466 L362,460 Z" fill="var(--accent)"/>
+      <text x="380" y="464" font-size="11" font-weight="700" fill="var(--accent)">5-HT₄</text>
+
+      <path d="M364,508 C390,520 404,534 414,550 C420,560 424,568 426,576"
+            fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="408" cy="542" r="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/>
+      <circle cx="419" cy="562" r="4.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/>
+      <circle cx="426" cy="580" r="5" fill="var(--accent)"/>
+      <text x="438" y="549" font-size="10" fill="var(--muted)">軸突</text>
+
+      <circle cx="438" cy="590" r="2.6" fill="var(--accent)"/>
+      <circle cx="448" cy="584" r="2.6" fill="var(--accent)"/>
+      <circle cx="446" cy="595" r="2.6" fill="var(--accent)"/>
+      <ellipse cx="470" cy="588" rx="7" ry="4.4" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-width="1.1"/>
+      <ellipse cx="486" cy="579" rx="7" ry="4.4" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-width="1.1"/>
+      <path d="M452,590 H462" fill="none" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#gut-arrow)"/>
+      <text x="596" y="592" text-anchor="end" font-size="10.5" fill="var(--ink)">乙醯膽鹼 → 肌纖維收縮</text>
+
+      <text x="0" y="722" font-size="11.5" fill="var(--muted)">兩個受體坐在同一顆神經元上，管的是同一件事：要不要放出乙醯膽鹼。</text>
+      <text x="0" y="742" font-size="11.5" fill="var(--muted)">5-HT₄ 促效是踩油門，D₂ 本來踩著煞車 —— 拮抗 D₂ 等於把煞車放掉。</text>
+    </svg>
+    <figcaption>上圖虛線框處的管壁放大，就是下圖。環走肌呈橫斷面（小橢圓），縱走肌呈縱向纖維，神經節夾在兩層之間</figcaption>
+  </figure>
+  <div class="branch">
+    <div><b>中樞方向 · 留下 D₂</b>
+      <p>Sulpiride（1960 年代後期）→ Tiapride → Amisulpride。把 D₂／D₃ 的選擇性做高，成為抗精神病藥。Raclopride 沒有成為藥物，但變成 PET 造影常用的 D₂ 放射配體。</p></div>
+    <div><b>腸胃方向 · 丟掉 D₂</b>
+      <p>Clebopride → Cisapride → Mosapride、Prucalopride。先去掉 D₂ 以免中樞副作用，再去掉 hERG 以免心律不整，最後剩下選擇性的 5-HT₄ 促效。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">04</span><h2>Mosapride citrate</h2></div>
+  <p class="sec-note">這條線的終點。它不是一顆突破性的新藥，而是一次精準的收尾：把 cisapride 證明有效的機轉留下來，把害它撤市的那一塊拿掉。</p>
+
+  <div class="spec">
+    <div><span>學名</span><b>Mosapride citrate<small>檸檬酸莫沙必利</small></b></div>
+    <div><span>開發代號</span><b>AS-4370</b></div>
+    <div><span>原開發公司</span><b>大日本製藥<small>現為住友製藥</small></b></div>
+    <div><span>日本上市</span><b>1998 年<small>商品名 Gasmotin®</small></b></div>
+  </div>
+
+  <h3>三個設計重點</h3>
+  <div class="targets">
+    <div class="tgt">
+      <div class="tgt-kind">避開中樞</div>
+      <div class="tgt-name">為什麼沒有錐體外症狀</div>
+      <p class="tgt-full">No D₂ antagonism</p>
+      <dl>
+        <dt>問題</dt><dd>Metoclopramide 的中樞副作用，來自它擋住腦內黑質紋狀體的 D₂</dd>
+        <dt>做法</dt><dd>Mosapride 根本不碰 D₂，促動效果完全走 5-HT₄ 這條路</dd>
+        <dt>結果</dt><dd>不會有遲發性運動障礙，也不會讓泌乳素升高</dd>
+      </dl>
+    </div>
+
+    <div class="tgt">
+      <div class="tgt-kind">避開心臟</div>
+      <div class="tgt-name">為什麼比 cisapride 安全</div>
+      <p class="tgt-full">Low hERG affinity</p>
+      <dl>
+        <dt>問題</dt><dd>Cisapride 體積大、親脂性高的側鏈，剛好塞得進 hERG 鉀通道的疏水口袋</dd>
+        <dt>做法</dt><dd>側鏈換成帶嗎啉環與氟苄基的結構，極性較高；鄰位的甲氧基也加長成乙氧基</dd>
+        <dt>結果</dt><dd>臨床劑量下對 hERG 的親和力低很多，較少引起 QT 延長</dd>
+      </dl>
+    </div>
+
+    <div class="tgt">
+      <div class="tgt-kind">意外的加分</div>
+      <div class="tgt-name">為什麼還能止吐</div>
+      <p class="tgt-full">Active metabolite M1</p>
+      <dl>
+        <dt>來源</dt><dd>Mosapride 在體內代謝出的 M1，有 5-HT₃ 拮抗作用</dd>
+        <dt>意義</dt><dd>5-HT₃ 被活化會引起嘔吐，拮抗它就止吐 —— 和 ondansetron 同一條路</dd>
+        <dt>注意</dt><dd>這是代謝物帶來的，不是母藥本身的作用</dd>
+      </dl>
+    </div>
+  </div>
+
+  <h3>適應症與市場</h3>
+  <div class="scroll">
+    <table>
+      <tbody>
+        <tr><th>日本核准適應症</th><td>慢性胃炎相關的消化道症狀：胃灼熱、噁心、嘔吐</td></tr>
+        <tr><th>追加適應症</th><td>鋇劑灌腸 X 光檢查前，腸道清潔的輔助用藥（2000 年代後期）</td></tr>
+        <tr><th>主要市場</th><td>日本、中國、韓國、台灣、東南亞、印度等亞洲與新興市場，學名藥眾多</td></tr>
+        <tr><th>美國 FDA</th><td>未核准</td></tr>
+        <tr><th>歐盟 EMA</th><td>未核准</td></tr>
+        <tr><th>研究中的用途</th><td>功能性消化不良、胃食道逆流的輔助治療、糖尿病胃輕癱、便秘。各國核准的適應症不同</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="keynote">
+    <p>把前面三段接起來看：<b>結構上</b>它是 procainamide 那個醯胺鍵的第五代後裔；<b>位置上</b>它只作用在腸壁那一層，碰不到腦，也塞不進心臟的鉀通道。代價是作用偏上消化道、強度不如 cisapride，而且始終沒有進入歐美市場。</p>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="disclaim">
+    <b>關於這份資料。</b>內容是依已知資料整理，沒有逐條上網查證。標「約」的年份在不同文獻中有一、兩年的差異。結構圖是示意圖，只畫出各代之間有改變的部分，並非完整結構式。
+  </div>
+  <b>待查證</b>
+  <ul><li>Niemann 分離古柯鹼、Einhorn procaine 專利的確切年份</li></ul>
+  <b style="display:block;margin-top:1.2rem">參考文獻方向</b>
+  <ul>
+    <li>Kato S, et al. <i>J Med Chem</i>（約 1990–1991）：mosapride（AS-4370）的合成與構效關係</li>
+    <li>住友製藥 Gasmotin 仿單與藥品資訊（IF）</li>
+    <li>日本 PMDA 藥品審查資料</li>
+  </ul>
+</footer>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+
+  var R={cx:76,cy:88,r:30};
+  function V(i){var a=Math.PI/180*(60*i);return [R.cx+R.r*Math.cos(a), R.cy-R.r*Math.sin(a)];}
+  function S(i,d){var a=Math.PI/180*(60*i);return [R.cx+(R.r+d)*Math.cos(a), R.cy-(R.r+d)*Math.sin(a)];}
+
+  var A=[138,70], OT=[138,38], X=[170,88], B=[202,70], C=[234,88], N=[266,70];
+
+  function bond(p,q,o){
+    o=o||{};
+    var g=el('g',{}), col=o.hl?'var(--chg)':'var(--line)', w=o.hl?2.4:1.6;
+    if(o.dbl){
+      var dx=q[0]-p[0], dy=q[1]-p[1], L=Math.hypot(dx,dy), ox=-dy/L*2.8, oy=dx/L*2.8;
+      g.appendChild(el('line',{x1:p[0]+ox,y1:p[1]+oy,x2:q[0]+ox,y2:q[1]+oy,stroke:col,'stroke-width':w,'stroke-linecap':'round'}));
+      g.appendChild(el('line',{x1:p[0]-ox,y1:p[1]-oy,x2:q[0]-ox,y2:q[1]-oy,stroke:col,'stroke-width':w,'stroke-linecap':'round'}));
+    } else {
+      g.appendChild(el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:col,'stroke-width':w,'stroke-linecap':'round'}));
+    }
+    return g;
+  }
+  function text(p,t,o){
+    o=o||{};
+    var e=el('text',{x:p[0],y:p[1]+(o.dy||4.6),'text-anchor':o.anchor||'middle',
+      'font-size':o.size||13.5,'font-family':'var(--mono)',
+      fill:o.hl?'var(--chg)':'var(--ink)','font-weight':o.hl?600:500,
+      stroke:'var(--surface)','stroke-width':5,'paint-order':'stroke'});
+    e.textContent=t;return e;
+  }
+  function note(p,t,o){
+    o=o||{};
+    var e=el('text',{x:p[0],y:p[1],'text-anchor':o.anchor||'middle','font-size':10.5,
+      'font-family':'var(--mono)',fill:o.hl?'var(--chg)':'var(--muted)','font-weight':o.hl?600:400});
+    e.textContent=t;return e;
+  }
+  function box(x,y,w,h,lines,o){
+    o=o||{};
+    var g=el('g',{}), col=o.hl?'var(--chg)':'var(--line)';
+    g.appendChild(el('rect',{x:x,y:y,width:w,height:h,rx:9,fill:'none',stroke:col,
+      'stroke-width':o.hl?2:1.4,'stroke-dasharray':'5 4'}));
+    lines.forEach(function(s,i){
+      var t=el('text',{x:x+w/2,y:y+h/2+(i-(lines.length-1)/2)*16+4.5,'text-anchor':'middle',
+        'font-size':12,'font-family':'var(--sans)',fill:o.hl?'var(--chg)':'var(--muted)',
+        'font-weight':o.hl?600:400});
+      t.textContent=s;g.appendChild(t);
+    });
+    return g;
+  }
+  function ring(g,o){
+    o=o||{};
+    var pts=[0,1,2,3,4,5].map(function(i){return V(i).join(',');}).join(' ');
+    g.appendChild(el('polygon',{points:pts,fill:'none',stroke:'var(--line)','stroke-width':1.6,'stroke-linejoin':'round'}));
+    g.appendChild(el('circle',{cx:R.cx,cy:R.cy,r:16,fill:'none',stroke:'var(--line)','stroke-width':1.4}));
+  }
+  // 苯環取代基：從頂點拉一小段，端點放文字
+  function sub(g,i,label,o){
+    o=o||{};
+    var v=V(i), s=S(i,20);
+    g.appendChild(bond(v,s,{hl:o.hl}));
+    g.appendChild(text(S(i,34),label,{hl:o.hl,anchor:o.anchor,size:o.size||13}));
+  }
+
+  var STAGES=[
+    {
+      yr:'約 1860 · 分離自古柯葉', nm:'古柯鹼', en:'Cocaine',
+      chg:'起點', alt:'古柯鹼的示意圖：苯甲酸酯接在托烷雙環骨架上',
+      cap:'苯環 — 酯鍵 — 托烷環',
+      pts:[['麻醉活性的來源','苯環加上酯鍵，另一端帶鹼性胺基'],
+           ['問題','成癮、毒性高、溶液加熱滅菌會分解']],
+      draw:function(g){
+        ring(g);
+        g.appendChild(bond(V(0),A));
+        g.appendChild(bond(A,OT,{dbl:true,hl:true}));
+        g.appendChild(bond(A,X,{hl:true}));
+        g.appendChild(text(OT,'O',{hl:true}));
+        g.appendChild(text(X,'O',{hl:true}));
+        g.appendChild(bond(X,[190,88]));
+        g.appendChild(box(190,54,176,68,['托烷環','（雙環含氮骨架）']));
+        g.appendChild(note([154,126],'酯鍵',{hl:true}));
+      }
+    },
+    {
+      yr:'1905 · Alfred Einhorn', nm:'Procaine', en:'Novocain®',
+      chg:'改變：拿掉雙環骨架，換成單純的直鏈',
+      alt:'Procaine 的示意圖：對胺基苯甲酸酯接上二乙胺基乙醇',
+      cap:'苯環 — 酯鍵 — 直鏈三級胺',
+      pts:[['關鍵想法','不必重現古柯鹼複雜的環，保留「芳香酸酯＋胺基」就有麻醉活性'],
+           ['三級胺','可做成水溶性鹽類，因此能注射'],
+           ['留下的問題','作用時間短；酯鍵水解出 PABA，容易過敏']],
+      draw:function(g){
+        ring(g);
+        sub(g,3,'H₂N',{});
+        g.appendChild(bond(V(0),A));
+        g.appendChild(bond(A,OT,{dbl:true}));
+        g.appendChild(text(OT,'O'));
+        g.appendChild(bond(A,X));
+        g.appendChild(text(X,'O'));
+        g.appendChild(bond(X,B,{hl:true}));
+        g.appendChild(bond(B,C,{hl:true}));
+        g.appendChild(bond(C,N,{hl:true}));
+        g.appendChild(text([278,70],'N(C₂H₅)₂',{anchor:'start',hl:true,size:13}));
+        g.appendChild(note([218,122],'改成直鏈',{hl:true}));
+      }
+    },
+    {
+      yr:'1950 年代', nm:'Procainamide', en:'抗心律不整',
+      chg:'改變：酯鍵 → 醯胺鍵',
+      alt:'Procainamide 的示意圖：酯鍵換成醯胺鍵',
+      cap:'關鍵一步：C–O 換成 C–N',
+      pts:[['為什麼改','酯鍵在體內容易被酯酶水解，醯胺鍵穩定得多'],
+           ['意外收穫','這個骨架後來被發現有止吐與促進腸胃蠕動的作用'],
+           ['從這裡開始','苯甲醯胺（benzamide）家族的起點']],
+      draw:function(g){
+        ring(g);
+        sub(g,3,'H₂N',{});
+        g.appendChild(bond(V(0),A));
+        g.appendChild(bond(A,OT,{dbl:true}));
+        g.appendChild(text(OT,'O'));
+        g.appendChild(bond(A,X,{hl:true}));
+        g.appendChild(text(X,'NH',{hl:true}));
+        g.appendChild(bond(X,B));
+        g.appendChild(bond(B,C));
+        g.appendChild(bond(C,N));
+        g.appendChild(text([278,70],'N(C₂H₅)₂',{anchor:'start',size:13}));
+        g.appendChild(note([170,126],'醯胺鍵',{hl:true}));
+      }
+    },
+    {
+      yr:'約 1964 · Delagrange', nm:'Metoclopramide', en:'Primperan®',
+      chg:'改變：苯環加上甲氧基與氯',
+      alt:'Metoclopramide 的示意圖：苯環上加了甲氧基、氯與胺基',
+      cap:'鄰位甲氧基苯甲醯胺（orthopramide）',
+      pts:[['加了什麼','醯胺旁邊（鄰位）的甲氧基，以及另一側的氯'],
+           ['帶來什麼','D₂ 拮抗，止吐並促進上消化道蠕動；後來發現也有弱的 5-HT₄ 作用'],
+           ['留下的問題','會過血腦障壁，可能造成錐體外症狀與泌乳素升高']],
+      draw:function(g){
+        ring(g);
+        sub(g,1,'OCH₃',{hl:true});
+        sub(g,3,'H₂N',{});
+        sub(g,4,'Cl',{hl:true});
+        g.appendChild(bond(V(0),A));
+        g.appendChild(bond(A,OT,{dbl:true}));
+        g.appendChild(text(OT,'O'));
+        g.appendChild(bond(A,X));
+        g.appendChild(text(X,'NH'));
+        g.appendChild(bond(X,B));
+        g.appendChild(bond(B,C));
+        g.appendChild(bond(C,N));
+        g.appendChild(text([278,70],'N(C₂H₅)₂',{anchor:'start',size:13}));
+      }
+    },
+    {
+      yr:'1980 年代 · Janssen', nm:'Cisapride', en:'Propulsid®',
+      chg:'改變：側鏈換成大型親脂性結構',
+      alt:'Cisapride 的示意圖：苯甲醯胺核心接上大型親脂性側鏈',
+      cap:'核心不變，側鏈大幅加長',
+      pts:[['目的','丟掉 D₂ 拮抗，只留下 5-HT₄ 促效，避免中樞副作用'],
+           ['做到了','促動效果強，1990 年代廣泛使用'],
+           ['致命的副作用','大型親脂性側鏈也剛好塞得進心臟 hERG 鉀通道，造成 QT 延長，2000 年撤市']],
+      draw:function(g){
+        ring(g);
+        sub(g,1,'OCH₃',{});
+        sub(g,3,'H₂N',{});
+        sub(g,4,'Cl',{});
+        g.appendChild(bond(V(0),A));
+        g.appendChild(bond(A,OT,{dbl:true}));
+        g.appendChild(text(OT,'O'));
+        g.appendChild(bond(A,X));
+        g.appendChild(text(X,'NH'));
+        g.appendChild(bond(X,[192,88],{hl:true}));
+        g.appendChild(box(192,48,174,80,['哌啶環','＋ 苯氧基側鏈','（大、親脂）'],{hl:true}));
+      }
+    },
+    {
+      yr:'1998 · 大日本製藥', nm:'Mosapride citrate', en:'Gasmotin® · AS-4370',
+      chg:'改變：甲氧基 → 乙氧基，側鏈換成嗎啉環',
+      alt:'Mosapride 的示意圖：乙氧基與含嗎啉環的側鏈',
+      cap:'保留 5-HT₄，避開 hERG',
+      pts:[['動了哪裡','鄰位的甲氧基加長成乙氧基；側鏈換成帶嗎啉環與氟苄基的結構'],
+           ['結果','5-HT₄ 促效保留，對 hERG 的親和力大幅降低'],
+           ['活性代謝物 M1','有 5-HT₃ 拮抗作用，可能和止吐效果有關']],
+      draw:function(g){
+        ring(g);
+        sub(g,1,'OC₂H₅',{hl:true});
+        sub(g,3,'H₂N',{});
+        sub(g,4,'Cl',{});
+        g.appendChild(bond(V(0),A));
+        g.appendChild(bond(A,OT,{dbl:true}));
+        g.appendChild(text(OT,'O'));
+        g.appendChild(bond(A,X));
+        g.appendChild(text(X,'NH'));
+        g.appendChild(bond(X,[192,88],{hl:true}));
+        g.appendChild(box(192,48,174,80,['嗎啉環','＋ 4-氟苄基','（極性較高）'],{hl:true}));
+      }
+    }
+  ];
+
+  var host=document.getElementById('stages');
+  STAGES.forEach(function(st){
+    var card=document.createElement('div');card.className='stage';
+
+    var meta=document.createElement('div');meta.className='stage-meta';
+    var y=document.createElement('div');y.className='yr';y.textContent=st.yr;meta.appendChild(y);
+    var h=document.createElement('div');h.className='nm';h.textContent=st.nm;
+    var sm=document.createElement('small');sm.textContent=st.en;h.appendChild(sm);meta.appendChild(h);
+    var cl=document.createElement('span');cl.className='chg-label';cl.textContent=st.chg;meta.appendChild(cl);
+    st.pts.forEach(function(p){
+      var el2=document.createElement('p');
+      var b=document.createElement('b');b.textContent=p[0]+'：';
+      el2.appendChild(b);el2.appendChild(document.createTextNode(p[1]));
+      meta.appendChild(el2);
+    });
+
+    var fw=document.createElement('div');fw.className='fig';
+    var svg=el('svg',{viewBox:'0 0 430 160',role:'img','aria-label':st.alt});
+    var g=el('g',{});st.draw(g);svg.appendChild(g);
+    fw.appendChild(svg);
+    var cap=document.createElement('p');cap.className='cap';cap.textContent=st.cap;fw.appendChild(cap);
+
+    card.appendChild(meta);card.appendChild(fw);host.appendChild(card);
+  });
+})();
+</script>
