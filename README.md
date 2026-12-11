@@ -2,7 +2,7 @@
 
 一份藥物化學演化史的整理：從安地斯山脈的古柯葉，一路追到 1998 年在日本上市的腸胃促動劑 mosapride citrate。
 
-**網頁版 → [https://ccc99188-oss.github.io/coca-to-mosapride/](https://ccc99188-oss.github.io/coca-to-mosapride/)**
+**網頁版 → [https://chunyenlin.com/coca-to-mosapride/](https://chunyenlin.com/coca-to-mosapride/)**
 
 ## 這條線在講什麼
 
