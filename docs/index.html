@@ -129,6 +129,8 @@ thead th{background:var(--surface-2);font-weight:700;font-size:.8rem;white-space
   position:sticky;top:0}
 tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
 tbody th{font-weight:500;white-space:nowrap}
+/* 手機：年表不用橫向捲動，文字自動換行 */
+@media (max-width:640px){.chron{min-width:0}.chron td{padding-inline:.7rem}.chron td:first-child{width:6.6em;white-space:normal}.chron tr.era td{white-space:normal}}
 td{color:var(--muted)}
 .drug{font-family:var(--mono);font-size:.84rem;color:var(--ink)}
 .yrcell{font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:.8rem;white-space:nowrap}
